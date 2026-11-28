@@ -31,12 +31,13 @@ QtObject {
     property int defaultIslandHeight: 50
     property int defaultIslandWidth: 200
     property int defaultDockHeight: 50
-    property int defaultDockWidth: 200
+    property int defaultDockWidth: 300
     property int defaultDockMargin: 15
-    property int defaultIslandMargin: 15
+    property int defaultIslandMargin: 20
+    property bool defaultDockBlur: true
 
     //corners n stuff
-    property int defaultCornerRadius: 15
+    property int defaultCornerRadius: 20
 
     //Live config
     property color accentColor: stored.accentColor
@@ -66,6 +67,7 @@ QtObject {
     property int islandWidth: stored.islandWidth
     property int islandMargin: stored.islandMargin
     property int dockMargin: stored.dockMargin
+    property bool dockBlur: stored.dockBlur
 
     //corners n stuff
     property int cornerRadius: stored.cornerRadius
@@ -97,14 +99,15 @@ QtObject {
 
         //island / dock
         property int dockHeight: 50
-        property int dockWidth: 200
+        property int dockWidth: 300
         property int islandHeight: 50
         property int islandWidth: 200
         property int islandMargin: 15
         property int dockMargin: 15
+        property bool dockBlur: true
 
         //corners n stuff
-        property int cornerRadius: 15
+        property int cornerRadius: 20
     }
 
     //Restoring defaults
@@ -137,5 +140,8 @@ QtObject {
         buttonColor = stored.buttonColor
         textColor = stored.textColor
         wallpaperPath = stored.wallpaperPath
+        dockHeight = stored.dockHeight
+        dockWidth = stored.dockWidth
+        dockBlur = stored.dockBlur
     }
 }

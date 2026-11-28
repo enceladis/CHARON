@@ -11,6 +11,7 @@ ApplicationWindow {
 
     Wallpaper {
         id: wallpaper
+        anchors.fill: parent
     }
 
     title: "CHARON"
@@ -65,14 +66,12 @@ ApplicationWindow {
         Island{}
     }
 
-    Rectangle {
-        height: Config.dockHeight
-        width: Config.dockWidth
+    Dock{
+        id: dock
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Config.dockMargin
         anchors.horizontalCenter: parent.horizontalCenter
-        color: "transparent"
-        Dock{}
+        backgroundSource: wallpaper
     }
 
     Button {

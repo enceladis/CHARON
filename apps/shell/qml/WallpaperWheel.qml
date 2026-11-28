@@ -27,7 +27,7 @@ Item {
             previousWallpaper()
             event.accepted = true
         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-            applyWallpaper()
+            Config.applyWallpaper()
             event.accepted = true
         }
     }
@@ -35,10 +35,12 @@ Item {
     function nextWallpaper() {
         if (currentIndex < wallpapers.length - 1)
             currentIndex++
+            Config.wallpaperPath = wallpapers[root.currentIndex]
     }
     function previousWallpaper() {
         if (currentIndex > 0)
             currentIndex --
+            Config.wallpaperPath = wallpapers[root.currentIndex]
     }
     function cardWidthAt(index) {
         return cardWidth * (index === currentIndex ? focusedScale : unfocusedScale)

@@ -139,6 +139,34 @@ ApplicationWindow {
 
                         Button {
                             Layout.fillWidth: true
+                            text: "Dock"
+
+                            background: Rectangle {
+                                radius: 50
+
+                                color: parent.down
+                                    ? Qt.darker(Config.secondaryWindowColor, 1.3)
+                                    : parent.hovered
+                                        ? Qt.lighter(Config.secondaryWindowColor, 1.1)
+                                        : Qt.darker(Config.secondaryWindowColor, 1.1)
+
+                                SelectionIndicator {
+                                    selected: root.currentPage === "Dock"
+                                }
+                            }
+
+                            contentItem: Text {
+                                text: parent.text
+                                color: Config.textColor
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                            }
+
+                            onClicked: root.currentPage = "Dock"
+                        }
+
+                        Button {
+                            Layout.fillWidth: true
                             text: "Desktop"
 
                             background: Rectangle {
@@ -242,6 +270,7 @@ ApplicationWindow {
                             case "Desktop": return 2
                             case "Notifications": return 3
                             case "About": return 4
+                            case "Dock": return 5
                             default: return 0
                         }
                     }
@@ -251,6 +280,7 @@ ApplicationWindow {
                     DesktopPage{}
                     NotificationsPage{}
                     AboutPage{}
+                    DockPage{}
                 }
             }
         }
