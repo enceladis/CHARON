@@ -1,11 +1,11 @@
 # CHARON
 
 <p align="center">
-  <img src="assets/background.png" width="800">
+  <img src="assets/wallpapers/background.png" width="800">
 </p>
 
 <p align="center">
-  A modern Linux desktop environment built with Rust.
+  A modern Linux desktop environment built with Rust and QML.
 </p>
 
 ## About
