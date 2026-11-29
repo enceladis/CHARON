@@ -1,4 +1,3 @@
-
 pragma Singleton
 
 import QtQuick
@@ -6,26 +5,176 @@ import QtCore
 
 QtObject {
     //defaults
-    property color defaultAccentColor: "#F48C9E"
-    property color defaultBackgroundColor: "#251329"
+    //colors
+    property color defaultAccentColor: "#FFB49F"
+    property color defaultHighlightColor: "#EF829A"
 
-    //Public configuration properties
-    property alias accentColor: stored.accentColor
-    property alias backgroundColor: stored.backgroundColor
+    // Background colors
+    property color defaultWindowColor: "#1B1124"
+    property color defaultSecondaryWindowColor: "#35213F"
+
+    // Text colors
+    property color defaultTextColor: "#e7c8e1"
+
+    // Button colors
+    property color defaultButtonColor: "#E99AAF"
+
+    //animations
+    property bool defaultAnimationsEnabled: true
+    property int defaultAnimationSpeed: 1
+
+    //wallpaper
+    property string defaultWallpaperPath: "qrc:/qt/qml/org/charon/shell/assets/wallpapers/background.png"
+
+    //dock / island
+    property int defaultIslandHeight: 50
+    property int defaultIslandWidth: 200
+    property int defaultDockHeight: 50
+    property int defaultDockWidth: 300
+    property int defaultDockMargin: 15
+    property int defaultIslandMargin: 20
+    property bool defaultDockBlur: true
+    property bool defaultSettingsBlur: false
+    property int defaultDockCorners: 20
+
+    //corners n stuff
+    property int defaultCornerRadius: 20
+
+    //Live config
+    property color accentColor: stored.accentColor
+    property color highlightColor: stored.highlightColor
+
+    //backgrounds
+    property color windowColor: stored.windowColor
+    property color secondaryWindowColor: stored.secondaryWindowColor
+
+    // Text colors
+    property color textColor: stored.textColor
+
+    // Button colors
+    property color buttonColor: stored.buttonColor
+
+    //animations
+    property int animationsEnabled: stored.animationsEnabled
+    property int animationSpeed: stored.animationSpeed
+
+    //wallpaper
+    property string wallpaperPath: stored.wallpaperPath
+
+    //Island / dock
+    property int dockHeight: stored.dockHeight
+    property int dockWidth: stored.dockWidth
+    property int islandHeight: stored.islandHeight
+    property int islandWidth: stored.islandWidth
+    property int islandMargin: stored.islandMargin
+    property int dockMargin: stored.dockMargin
+    property bool dockBlur: stored.dockBlur
+    property bool settingsBlur: stored.settingsBlur
+    property int dockCorners: stored.dockCorners
+
+    //corners n stuff
+    property int cornerRadius: stored.cornerRadius
 
     //persistant storage
     property var stored: Settings {
         id: stored
 
         category: "Appearance"
+        property color accentColor: "#FFB49F"
+        property color highlightColor: "#EF829A"
 
-        property color accentColor: "#F48C9E"
-        property color backgroundColor: "#251329"
+        //backgrounds
+        property color windowColor: "#1B1124"
+        property color secondaryWindowColor: "#35213F"
+
+        // Text colors
+        property color textColor: "#e7c8e1"
+
+        // Button colors
+        property color buttonColor: "#E99AAF"
+
+        //animations
+        property bool animationsEnabled: true
+        property int animationSpeed: 1
+
+        //wallpaper
+        property string wallpaperPath: "qrc:/qt/qml/org/charon/shell/assets/wallpapers/background.png"
+
+        //island / dock
+        property int dockHeight: 50
+        property int dockWidth: 300
+        property int islandHeight: 50
+        property int islandWidth: 200
+        property int islandMargin: 15
+        property int dockMargin: 15
+        property bool dockBlur: true
+        property bool settingsBlur: false
+        property int dockCorners: 20
+
+        //corners n stuff
+        property int cornerRadius: 20
     }
 
     //Restoring defaults
     function restoreDefaults() {
-        stored.accentColor = defaultAccentColor
-        stored.backgroundColor = defaultBackgroundColor
+        stored.wallpaperPath = defaultWallpaperPath;
+        stored.accentColor = defaultAccentColor;
+        stored.highlightColor = defaultHighlightColor;
+        stored.windowColor = defaultWindowColor;
+        stored.secondaryWindowColor = defaultSecondaryWindowColor;
+        stored.buttonColor = defaultButtonColor;
+        stored.textColor = defaultTextColor;
+        stored.wallpaperPath = defaultWallpaperPath;
+        stored.dockHeight = defaultDockHeight;
+        stored.dockWidth = defaultDockWidth;
+        stored.dockBlur = defaultDockBlur;
+    }
+
+    function restoreColors() {
+        stored.accentColor = defaultAccentColor;
+        stored.highlightColor = defaultHighlightColor;
+        stored.windowColor = defaultWindowColor;
+        stored.secondaryWindowColor = defaultSecondaryWindowColor;
+        stored.buttonColor = defaultButtonColor;
+        stored.textColor = defaultTextColor;
+    }
+
+    function restoreAnimations() {
+    }
+
+    function applyWallpaper() {
+        stored.wallpaperPath = wallpaperPath;
+    }
+
+    function revertChanges() {
+        accentColor = stored.accentColor;
+        highlightColor = stored.highlightColor;
+        windowColor = stored.windowColor;
+        secondaryWindowColor = stored.secondaryWindowColor;
+        buttonColor = stored.buttonColor;
+        textColor = stored.textColor;
+        wallpaperPath = stored.wallpaperPath;
+        dockHeight = stored.dockHeight;
+        dockWidth = stored.dockWidth;
+        dockBlur = stored.dockBlur;
+        dockCorners = stored.dockCorners;
+        settingsBlur = stored.settingsBlur;
+        dockMargin = stored.dockMargin;
+    }
+
+    function restoreDock() {
+        stored.dockMargin = defaultDockMargin;
+        stored.dockCorners = defaultDockCorners;
+        stored.dockWidth = defaultDockWidth;
+        stored.dockHeight = defaultDockHeight;
+        stored.dockBlur = defaultDockBlur;
+    }
+
+    function applyDock() {
+        stored.dockMargin = dockMargin;
+        stored.dockCorners = dockCorners;
+        stored.dockWidth = dockWidth;
+        stored.dockHeight = dockHeight;
+        stored.dockBlur = dockBlur;
     }
 }

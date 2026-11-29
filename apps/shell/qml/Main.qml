@@ -1,205 +1,93 @@
 import QtQuick
 import QtQuick.Controls
 import org.charon.shell
+import QtQuick.Effects
 
 ApplicationWindow {
     id: root
 
     visible: true
     width: 1000
-    height: 650
+    height: 700
+
+    Wallpaper {
+        id: wallpaper
+        anchors.fill: parent
+    }
+
     title: "CHARON"
 
-    property int pendingAccentR: Math.round(Config.accentColor.r * 255)
-    property int pendingAccentB: Math.round(Config.accentColor.b * 255)
-    property int pendingAccentG: Math.round(Config.accentColor.g * 255)
-    property int pendingBGR: Math.round(Config.backgroundColor.r * 255)
-    property int pendingBGB: Math.round(Config.backgroundColor.b * 255)
-    property int pendingBGG: Math.round(Config.backgroundColor.g * 255)
-    property color pendingAccentColor: Qt.rgba(pendingAccentR / 255, pendingAccentG / 255, pendingAccentB / 255, 1)
-    property color pendingBGColor: Qt.rgba(pendingBGR / 255, pendingBGG / 255, pendingBGB / 255, 1)
+    color: "transparent"
 
-    function resetPendingColors() {
-        pendingAccentR = 244
-        pendingAccentG = 140
-        pendingAccentB = 158
-        pendingBGR = 37
-        pendingBGG = 19
-        pendingBGB = 41
-    }
+    Button {
+        text: "Open Settings"
 
-    color: Config.backgroundColor
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.horizontalCenter: parent.horizontalCenter
 
-    Text {
-        anchors.centerIn: parent
-
-        text: "CHARON"
-        color: Config.accentColor
-        font.pixelSize: 48
-        font.weight: Font.Medium
-    }
-
-    //test color settings
-    Row {
-        topPadding: 30
-        leftPadding: 30
-
-        spacing: 30
-
-        //accent color
-        Column {
-            id: accentSettings
-            width: 300
-            spacing: 10
-
-            Text {
-                text: "Accent Red: " + pendingAccentR
-                color: Config.accentColor
-            }
-
-            Slider {
-                width: 300
-
-                from: 0
-                to: 255
-                value: pendingAccentR
-
-                onValueChanged: pendingAccentR = Math.round(value)
-            }
-
-            Text {
-                text: "Accent Blue: " + pendingAccentB
-                color: Config.accentColor
-            }
-
-            Slider {
-                width: 300
-
-                from: 0
-                to: 255
-                value: pendingAccentB
-
-                onValueChanged: pendingAccentB = Math.round(value)
-            }
-
-            Text {
-                text: "Accent Green: " + pendingAccentG
-                color: Config.accentColor
-            }
-
-            Slider {
-                width: 300
-
-                from: 0
-                to: 255
-                value: pendingAccentG
-
-                onValueChanged: pendingAccentG = Math.round(value)
-            }
-
-            Button {
-                text: "apply"
-
-                onClicked: Config.accentColor = pendingAccentColor
-            }
-
-            Rectangle {
-                width: 100
-                height: 100
-                color: pendingAccentColor
-                radius: 12
-            }
-        }
-
-        //background color
-        Column {
-            id: backgroundSettings
-            width: 300
-            spacing: 10
-
-            Text {
-                text: "Background Red: " + pendingBGR
-                color: Config.accentColor
-            }
-
-            Slider {
-                width: 300
-
-                from: 0
-                to: 255
-                value: pendingBGR
-
-                onValueChanged: pendingBGR = Math.round(value)
-            }
-
-            Text {
-                text: "Background Blue: " + pendingBGB
-                color: Config.accentColor
-            }
-
-            Slider {
-                width: 300
-
-                from: 0
-                to: 255
-                value: pendingBGB
-
-                onValueChanged: pendingBGB = Math.round(value)
-            }
-
-            Text {
-                text: "Background Green: " + pendingBGG
-                color: Config.accentColor
-            }
-
-            Slider {
-                width: 300
-
-                from: 0
-                to: 255
-                value: pendingBGG
-
-                onValueChanged: pendingBGG = Math.round(value)
-            }
-
-            Button {
-                text: "Apply"
-
-                onClicked: Config.backgroundColor = pendingBGColor
-            }
-
-            Rectangle {
-                width: 100
-                height: 100
-                color: pendingBGColor
-                radius: 12
-            }
-        }
-<<<<<<< HEAD
-
-        Button {
-            text: "revert"
-            height: 20
+        background: Rectangle {
+            color: Config.buttonColor
             width: 100
-
-            onClicked: {
-                Config.restoreDefaults()
-                resetPendingColors()
-            }
+            height: 20
+            radius: 10
+            anchors.fill: parent
+        }
+        contentItem: Text {
+            text: parent.text
+            color: Config.textColor
+            font.pixelSize: 10
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
+        onClicked: {
+            settingsLoader.active = true;
         }
     }
-=======
->>>>>>> 629d15a7aa5e7df94ee8460015c36b1e26699bb8
 
-        Button {
-            height: 20
-            width: 100
-            text: "reset"
+    Loader {
+        id: settingsLoader
 
-            onClicked: {
-                Config.restoreDefaults()
-                resetPendingColors()
-            }
+        active: false
+        source: "SettingsWindow.qml"
+
+        onLoaded: {
+            item.closeSettings.connect(() => {
+                settingsLoader.active = false;
+            });
         }
+    }
+
+    Island {
+        id: island
+        anchors.top: parent.top
+        anchors.topMargin: Config.islandMargin
+        anchors.horizontalCenter: parent.horizontalCenter
+        backgroundSource: wallpaper
+    }
+
+    Dock {
+        id: dock
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Config.dockMargin
+        anchors.horizontalCenter: parent.horizontalCenter
+        backgroundSource: wallpaper
+    }
+
+    Button {
+        width: 100
+        height: 50
+        x: 500
+        y: 500
+
+        contentItem: Text {
+            text: "restore Defaults"
+            color: Config.textColor
+        }
+
+        background: Rectangle {
+            color: Config.buttonColor
+        }
+
+        onClicked: Config.restoreColors()
     }
 }
