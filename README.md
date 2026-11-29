@@ -1,7 +1,7 @@
 # CHARON
 
 <p align="center">
-  <img src="assets/CHARON-default-wallpaper.png" width="800">
+  <img src="assets/background.png" width="800">
 </p>
 
 <p align="center">
