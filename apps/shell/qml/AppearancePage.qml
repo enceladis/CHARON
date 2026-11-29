@@ -15,14 +15,14 @@ Item {
         ScrollView {
             id: generalPage
             anchors.fill: parent
-            anchors.margins: 6
+            anchors.margins: 10
 
             ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
             ColumnLayout {
                 width: generalPage.width
                 spacing: 6
-                
+
                 Rectangle {
                     id: wallpaperSelectionTitleCard
                     height: 30
@@ -31,7 +31,7 @@ Item {
                     color: Config.secondaryWindowColor
 
                     Text {
-                        text: "Wallpaper"
+                        text: "♡ Wallpaper ♡"
                         anchors.centerIn: parent
                         color: Config.highlightColor
                         font.pixelSize: 18
@@ -39,11 +39,11 @@ Item {
                 }
 
                 Rectangle {
-                color: Qt.lighter(Config.secondaryWindowColor, 1.1)
-                Layout.fillWidth: true
-                height: 200
-                radius: 15
-                    WallpaperWheel{}
+                    color: Qt.lighter(Config.secondaryWindowColor, 1.1)
+                    Layout.fillWidth: true
+                    height: 200
+                    radius: 15
+                    WallpaperWheel {}
                 }
 
                 Rectangle {
@@ -54,7 +54,7 @@ Item {
                     color: Config.secondaryWindowColor
 
                     Text {
-                        text: "Theme"
+                        text: "♡ Theme ♡"
                         anchors.centerIn: parent
                         color: Config.highlightColor
                         font.pixelSize: 18
@@ -69,7 +69,7 @@ Item {
                     color: Config.secondaryWindowColor
 
                     Text {
-                        text: "Corners and sizes"
+                        text: "♡ Corners and sizes ♡"
                         anchors.centerIn: parent
                         color: Config.highlightColor
                         font.pixelSize: 18
@@ -78,7 +78,6 @@ Item {
 
                 Rectangle {
                     height: 100
-
                 }
             }
         }

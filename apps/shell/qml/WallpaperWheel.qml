@@ -19,71 +19,64 @@ Item {
 
     focus: true
 
-    Keys.onPressed: (event) => {
+    Keys.onPressed: event => {
         if (event.key === Qt.Key_Right) {
-            nextWallpaper()
-            event.accepted = true
-        }else if (event.key === Qt.Key_Left) {
-            previousWallpaper()
-            event.accepted = true
+            nextWallpaper();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_Left) {
+            previousWallpaper();
+            event.accepted = true;
         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-            Config.applyWallpaper()
-            event.accepted = true
+            Config.applyWallpaper();
+            event.accepted = true;
         }
     }
 
     function nextWallpaper() {
         if (currentIndex < wallpapers.length - 1)
-            currentIndex++
-            Config.wallpaperPath = wallpapers[root.currentIndex]
+            currentIndex++;
+        Config.wallpaperPath = wallpapers[root.currentIndex];
     }
     function previousWallpaper() {
         if (currentIndex > 0)
-            currentIndex --
-            Config.wallpaperPath = wallpapers[root.currentIndex]
+            currentIndex--;
+        Config.wallpaperPath = wallpapers[root.currentIndex];
     }
     function cardWidthAt(index) {
-        return cardWidth * (index === currentIndex ? focusedScale : unfocusedScale)
+        return cardWidth * (index === currentIndex ? focusedScale : unfocusedScale);
     }
     function gap(leftIndex, rightIndex) {
-        return (leftIndex === currentIndex || rightIndex === currentIndex)
-            ? focusedGap
-            : unfocusedGap
+        return (leftIndex === currentIndex || rightIndex === currentIndex) ? focusedGap : unfocusedGap;
     }
     function cardX(index) {
-        var x = 0
+        var x = 0;
 
         for (var i = 0; i < index; i++) {
-            x += cardWidthAt(i)
-            x += gap(i, i  + 1)
+            x += cardWidthAt(i);
+            x += gap(i, i + 1);
         }
 
-        return x
+        return x;
     }
     function totalWidth() {
-        var total = 0
+        var total = 0;
 
         for (var i = 0; i < wallpapers.length; i++) {
-            total += cardWidthAt(i)
+            total += cardWidthAt(i);
 
             if (i < wallpapers.length - 1)
-                total += gap(i, i + 1)
+                total += gap(i, i + 1);
         }
-        return total
-    }   
+        return total;
+    }
     function centeredCard(index) {
-        return width / 2 + cardX(index) - cardX(currentIndex) - cardWidthAt(currentIndex) / 2
+        return width / 2 + cardX(index) - cardX(currentIndex) - cardWidthAt(currentIndex) / 2;
     }
     function takeFocus() {
-        root.forceActiveFocus()
+        root.forceActiveFocus();
     }
 
-    property var wallpapers: [
-        "qrc:/qt/qml/org/charon/shell/assets/wallpapers/background.png",
-        "qrc:/qt/qml/org/charon/shell/assets/wallpapers/CHARON-default-background.png",
-        "qrc:/qt/qml/org/charon/shell/assets/wallpapers/CHARON-cursive-background.png",
-        "qrc:/qt/qml/org/charon/shell/assets/wallpapers/CHARON-default-wallpaper.png"
-    ]
+    property var wallpapers: ["qrc:/qt/qml/org/charon/shell/assets/wallpapers/background.png", "qrc:/qt/qml/org/charon/shell/assets/wallpapers/CHARON-default-background.png", "qrc:/qt/qml/org/charon/shell/assets/wallpapers/CHARON-cursive-background.png", "qrc:/qt/qml/org/charon/shell/assets/wallpapers/CHARON-default-wallpaper.png", "qrc:/qt/qml/org/charon/shell/assets/wallpapers/CHARON-wallpaper.png"]
 
     Item {
         id: wallpaperRow
@@ -134,9 +127,9 @@ Item {
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
-                            root.currentIndex = index
-                            Config.wallpaperPath = wallpapers[index]
-                            root.forceActiveFocus()
+                            root.currentIndex = index;
+                            Config.wallpaperPath = wallpapers[index];
+                            root.forceActiveFocus();
                         }
                     }
 
@@ -191,24 +184,19 @@ Item {
             anchors.fill: parent
             radius: height / 2
 
-            color: parent.down
-                ? Qt.darker(Config.buttonColor, 1.2)
-                : parent.hovered
-                ? Qt.lighter(Config.buttonColor, 1.2)
-                : Config.buttonColor
+            color: parent.down ? Qt.darker(Config.buttonColor, 1.2) : parent.hovered ? Qt.lighter(Config.buttonColor, 1.2) : Config.buttonColor
         }
 
         contentItem: Text {
             text: "Apply"
-            color: Config.textColor
+            color: Config.secondaryWindowColor
             font.pixelSize: 12
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-
         }
 
         onClicked: {
-            Config.applyWallpaper()
+            Config.applyWallpaper();
         }
     }
 }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import org.charon.shell
+import QtQuick.Effects
 
 ApplicationWindow {
     id: root
@@ -39,9 +40,9 @@ ApplicationWindow {
             anchors.horizontalCenter: parent.horizontalCenter
         }
         onClicked: {
-            settingsLoader.active = true
+            settingsLoader.active = true;
         }
-    }   
+    }
 
     Loader {
         id: settingsLoader
@@ -51,22 +52,20 @@ ApplicationWindow {
 
         onLoaded: {
             item.closeSettings.connect(() => {
-                settingsLoader.active = false
-            })
+                settingsLoader.active = false;
+            });
         }
     }
 
-    Rectangle {
-        height: Config.islandHeight
-        width: Config.islandWidth
+    Island {
+        id: island
         anchors.top: parent.top
-        anchors.topMargin: Config.dockMargin
+        anchors.topMargin: Config.islandMargin
         anchors.horizontalCenter: parent.horizontalCenter
-        color: "transparent"
-        Island{}
+        backgroundSource: wallpaper
     }
 
-    Dock{
+    Dock {
         id: dock
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Config.dockMargin
@@ -79,7 +78,7 @@ ApplicationWindow {
         height: 50
         x: 500
         y: 500
-        
+
         contentItem: Text {
             text: "restore Defaults"
             color: Config.textColor

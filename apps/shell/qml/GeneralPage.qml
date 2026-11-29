@@ -14,19 +14,35 @@ Item {
         ScrollView {
             id: generalPage
             anchors.fill: parent
-            anchors.margins: 6
+            anchors.margins: 10
 
             ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
             ColumnLayout {
                 width: generalPage.width
-                spacing: 6
+                spacing: 10
 
                 Rectangle {
-                color: Config.secondaryWindowColor
-                Layout.fillWidth: true
-                height: 100
-                radius: 15
+                    id: animationsTitleCard
+                    height: 30
+                    Layout.fillWidth: true
+                    radius: Config.cornerRadius
+                    color: Config.secondaryWindowColor
+
+                    Text {
+                        text: "♡ Animations ♡"
+                        anchors.centerIn: parent
+                        color: Config.highlightColor
+                        font.pixelSize: 18
+                    }
+                }
+
+                Rectangle {
+                    id: toggleAnimationsCard
+                    color: Config.secondaryWindowColor
+                    Layout.fillWidth: true
+                    height: 100
+                    radius: 15
 
                     Text {
                         text: "Enable Animations"
@@ -63,10 +79,10 @@ Item {
                         anchors.rightMargin: 125
                         anchors.verticalCenter: parent.verticalCenter
 
-                    checked: Config.animationsEnabled
+                        checked: Config.animationsEnabled
 
                         onCheckedChanged: {
-                            Config.animationsEnabled = checked
+                            Config.animationsEnabled = checked;
                         }
                     }
 

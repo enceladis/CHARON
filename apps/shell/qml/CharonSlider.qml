@@ -4,7 +4,7 @@ import org.charon.shell
 
 Slider {
     id: root
-    
+
     implicitHeight: 36
     implicitWidth: 200
 

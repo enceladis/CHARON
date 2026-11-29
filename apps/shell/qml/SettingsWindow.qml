@@ -5,7 +5,7 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: root
 
-    signal closeSettings()
+    signal closeSettings
 
     width: 1000
     height: 600
@@ -30,9 +30,9 @@ ApplicationWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.verticalCenter: parent.verticalCenter
 
-                text: "Settings"
+                text: "❤ Settings ❤"
                 color: Config.highlightColor
-                font.pixelSize: 20
+                font.pixelSize: 25
                 font.bold: true
             }
 
@@ -49,9 +49,9 @@ ApplicationWindow {
                 }
 
                 onClicked: {
-                    Config.revertChanges()
-                    root.closeSettings()
-                    root.currentPage = "General"
+                    Config.revertChanges();
+                    root.closeSettings();
+                    root.currentPage = "General";
                 }
             }
         }
@@ -81,172 +81,51 @@ ApplicationWindow {
                         width: sidebarScroll.width - 8
                         spacing: 4
 
-                        Button {
-                            Layout.fillWidth: true
-                            text: "General"
-                            
-                            background: Rectangle {
-                                radius: 50
+                        Repeater {
+                            model: [
+                                {
+                                    name: "General",
+                                    icon: "⚙",
+                                    page: "General"
+                                },
+                                {
+                                    name: "Appearance",
+                                    icon: "♡",
+                                    page: "Appearance"
+                                },
+                                {
+                                    name: "Dock",
+                                    icon: "▣",
+                                    page: "Dock"
+                                },
+                                {
+                                    name: "Desktop",
+                                    icon: "▧",
+                                    page: "Desktop"
+                                },
+                                {
+                                    name: "Notifications",
+                                    icon: "♧",
+                                    page: "Notifications"
+                                },
+                                {
+                                    name: "About",
+                                    icon: "ⓘ",
+                                    page: "About"
+                                }
+                            ]
 
-                                color: parent.down
-                                    ? Qt.darker(Config.secondaryWindowColor, 1.3)
-                                    : parent.hovered
-                                        ? Qt.lighter(Config.secondaryWindowColor, 1.1)
-                                        : Qt.darker(Config.secondaryWindowColor, 1.1)
+                            delegate: SettingsButton {
+                                text: modelData.name
+                                iconText: modelData.icon
+                                page: modelData.page
 
-                                SelectionIndicator {
-                                    selected: root.currentPage === "General"
+                                selected: root.currentPage === modelData.page
+
+                                onPageSelected: function (page) {
+                                    root.currentPage = page;
                                 }
                             }
-
-                            contentItem: Text {
-                                text: parent.text
-                                color: Config.textColor
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-
-                            onClicked: root.currentPage = "General"
-                        }
-
-                        Button {
-                            Layout.fillWidth: true
-                            text: "Appearance"
-
-                            background: Rectangle {
-                                radius: 50
-
-                                color: parent.down
-                                    ? Qt.darker(Config.secondaryWindowColor, 1.3)
-                                    : parent.hovered
-                                        ? Qt.lighter(Config.secondaryWindowColor, 1.1)
-                                        : Qt.darker(Config.secondaryWindowColor, 1.1)
-
-                                SelectionIndicator {
-                                    selected: root.currentPage === "Appearance"
-                                }
-                            }
-
-                            contentItem: Text {
-                                text: parent.text
-                                color: Config.textColor
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-
-                            onClicked: root.currentPage = "Appearance"
-                        }
-
-                        Button {
-                            Layout.fillWidth: true
-                            text: "Dock"
-
-                            background: Rectangle {
-                                radius: 50
-
-                                color: parent.down
-                                    ? Qt.darker(Config.secondaryWindowColor, 1.3)
-                                    : parent.hovered
-                                        ? Qt.lighter(Config.secondaryWindowColor, 1.1)
-                                        : Qt.darker(Config.secondaryWindowColor, 1.1)
-
-                                SelectionIndicator {
-                                    selected: root.currentPage === "Dock"
-                                }
-                            }
-
-                            contentItem: Text {
-                                text: parent.text
-                                color: Config.textColor
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-
-                            onClicked: root.currentPage = "Dock"
-                        }
-
-                        Button {
-                            Layout.fillWidth: true
-                            text: "Desktop"
-
-                            background: Rectangle {
-                                radius: 50
-
-                                color: parent.down
-                                    ? Qt.darker(Config.secondaryWindowColor, 1.3)
-                                    : parent.hovered
-                                        ? Qt.lighter(Config.secondaryWindowColor, 1.1)
-                                        : Qt.darker(Config.secondaryWindowColor, 1.1)
-
-                                SelectionIndicator {
-                                    selected: root.currentPage === "Desktop"
-                                }
-                            }
-
-                            contentItem: Text {
-                                text: parent.text
-                                color: Config.textColor
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-
-                            onClicked: root.currentPage = "Desktop"
-                        }
-
-                        Button {
-                            Layout.fillWidth: true
-                            text: "Notifications"
-
-                            background: Rectangle {
-                                radius: 50
-
-                                color: parent.down
-                                    ? Qt.darker(Config.secondaryWindowColor, 1.3)
-                                    : parent.hovered
-                                        ? Qt.lighter(Config.secondaryWindowColor, 1.1)
-                                        : Qt.darker(Config.secondaryWindowColor, 1.1)
-
-                                SelectionIndicator {
-                                    selected: root.currentPage === "Notifications"
-                                }
-                            }
-
-                            contentItem: Text {
-                                text: parent.text
-                                color: Config.textColor
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-
-                            onClicked: root.currentPage = "Notifications"
-                        }
-
-                        Button {
-                            Layout.fillWidth: true
-                            text: "About"
-
-                            background: Rectangle {
-                                radius: 50
-
-                                color: parent.down
-                                    ? Qt.darker(Config.secondaryWindowColor, 1.3)
-                                    : parent.hovered
-                                        ? Qt.lighter(Config.secondaryWindowColor, 1.1)
-                                        : Qt.darker(Config.secondaryWindowColor, 1.1)
-
-                                SelectionIndicator {
-                                    selected: root.currentPage === "About"
-                                }
-                            }
-
-                            contentItem: Text {
-                                text: parent.text
-                                color: Config.textColor
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
-
-                            onClicked: root.currentPage = "About"
                         }
                     }
                 }
@@ -265,25 +144,30 @@ ApplicationWindow {
 
                     currentIndex: {
                         switch (root.currentPage) {
-                            case "General": return 0
-                            case "Appearance": return 1
-                            case "Desktop": return 2
-                            case "Notifications": return 3
-                            case "About": return 4
-                            case "Dock": return 5
-                            default: return 0
+                        case "General":
+                            return 0;
+                        case "Appearance":
+                            return 1;
+                        case "Desktop":
+                            return 2;
+                        case "Notifications":
+                            return 3;
+                        case "About":
+                            return 4;
+                        case "Dock":
+                            return 5;
+                        default:
+                            return 0;
                         }
                     }
-
-                    GeneralPage{}
-                    AppearancePage{}
-                    DesktopPage{}
-                    NotificationsPage{}
-                    AboutPage{}
-                    DockPage{}
+                    GeneralPage {}
+                    AppearancePage {}
+                    DesktopPage {}
+                    NotificationsPage {}
+                    AboutPage {}
+                    DockPage {}
                 }
             }
         }
     }
 }
-

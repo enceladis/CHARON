@@ -1,4 +1,3 @@
-
 pragma Singleton
 
 import QtQuick
@@ -7,8 +6,8 @@ import QtCore
 QtObject {
     //defaults
     //colors
-    property color defaultAccentColor: "#E68BAE"
-    property color defaultHighlightColor: "#F27DA7"
+    property color defaultAccentColor: "#FFB49F"
+    property color defaultHighlightColor: "#EF829A"
 
     // Background colors
     property color defaultWindowColor: "#1B1124"
@@ -18,7 +17,7 @@ QtObject {
     property color defaultTextColor: "#e7c8e1"
 
     // Button colors
-    property color defaultButtonColor: "#cf70c6"
+    property color defaultButtonColor: "#E99AAF"
 
     //animations
     property bool defaultAnimationsEnabled: true
@@ -35,6 +34,8 @@ QtObject {
     property int defaultDockMargin: 15
     property int defaultIslandMargin: 20
     property bool defaultDockBlur: true
+    property bool defaultSettingsBlur: false
+    property int defaultDockCorners: 20
 
     //corners n stuff
     property int defaultCornerRadius: 20
@@ -68,6 +69,8 @@ QtObject {
     property int islandMargin: stored.islandMargin
     property int dockMargin: stored.dockMargin
     property bool dockBlur: stored.dockBlur
+    property bool settingsBlur: stored.settingsBlur
+    property int dockCorners: stored.dockCorners
 
     //corners n stuff
     property int cornerRadius: stored.cornerRadius
@@ -77,8 +80,8 @@ QtObject {
         id: stored
 
         category: "Appearance"
-        property color accentColor: "#E68BAE"
-        property color highlightColor: "#F27DA7"
+        property color accentColor: "#FFB49F"
+        property color highlightColor: "#EF829A"
 
         //backgrounds
         property color windowColor: "#1B1124"
@@ -88,7 +91,7 @@ QtObject {
         property color textColor: "#e7c8e1"
 
         // Button colors
-        property color buttonColor: "#cf70c6"
+        property color buttonColor: "#E99AAF"
 
         //animations
         property bool animationsEnabled: true
@@ -105,6 +108,8 @@ QtObject {
         property int islandMargin: 15
         property int dockMargin: 15
         property bool dockBlur: true
+        property bool settingsBlur: false
+        property int dockCorners: 20
 
         //corners n stuff
         property int cornerRadius: 20
@@ -112,36 +117,64 @@ QtObject {
 
     //Restoring defaults
     function restoreDefaults() {
-        stored.wallpaperPath = defaultWallpaperPath
+        stored.wallpaperPath = defaultWallpaperPath;
+        stored.accentColor = defaultAccentColor;
+        stored.highlightColor = defaultHighlightColor;
+        stored.windowColor = defaultWindowColor;
+        stored.secondaryWindowColor = defaultSecondaryWindowColor;
+        stored.buttonColor = defaultButtonColor;
+        stored.textColor = defaultTextColor;
+        stored.wallpaperPath = defaultWallpaperPath;
+        stored.dockHeight = defaultDockHeight;
+        stored.dockWidth = defaultDockWidth;
+        stored.dockBlur = defaultDockBlur;
     }
 
     function restoreColors() {
-        stored.accentColor = defaultAccentColor
-        stored.highlightColor = defaultHighlightColor
-        stored.windowColor = defaultWindowColor
-        stored.secondaryWindowColor = defaultSecondaryWindowColor
-        stored.buttonColor = defaultButtonColor
-        stored.textColor = defaultTextColor
+        stored.accentColor = defaultAccentColor;
+        stored.highlightColor = defaultHighlightColor;
+        stored.windowColor = defaultWindowColor;
+        stored.secondaryWindowColor = defaultSecondaryWindowColor;
+        stored.buttonColor = defaultButtonColor;
+        stored.textColor = defaultTextColor;
     }
 
     function restoreAnimations() {
-
     }
 
     function applyWallpaper() {
-        stored.wallpaperPath = wallpaperPath
+        stored.wallpaperPath = wallpaperPath;
     }
 
     function revertChanges() {
-        accentColor = stored.accentColor
-        highlightColor = stored.highlightColor
-        windowColor = stored.windowColor
-        secondaryWindowColor = stored.secondaryWindowColor
-        buttonColor = stored.buttonColor
-        textColor = stored.textColor
-        wallpaperPath = stored.wallpaperPath
-        dockHeight = stored.dockHeight
-        dockWidth = stored.dockWidth
-        dockBlur = stored.dockBlur
+        accentColor = stored.accentColor;
+        highlightColor = stored.highlightColor;
+        windowColor = stored.windowColor;
+        secondaryWindowColor = stored.secondaryWindowColor;
+        buttonColor = stored.buttonColor;
+        textColor = stored.textColor;
+        wallpaperPath = stored.wallpaperPath;
+        dockHeight = stored.dockHeight;
+        dockWidth = stored.dockWidth;
+        dockBlur = stored.dockBlur;
+        dockCorners = stored.dockCorners;
+        settingsBlur = stored.settingsBlur;
+        dockMargin = stored.dockMargin;
+    }
+
+    function restoreDock() {
+        stored.dockMargin = defaultDockMargin;
+        stored.dockCorners = defaultDockCorners;
+        stored.dockWidth = defaultDockWidth;
+        stored.dockHeight = defaultDockHeight;
+        stored.dockBlur = defaultDockBlur;
+    }
+
+    function applyDock() {
+        stored.dockMargin = dockMargin;
+        stored.dockCorners = dockCorners;
+        stored.dockWidth = dockWidth;
+        stored.dockHeight = dockHeight;
+        stored.dockBlur = dockBlur;
     }
 }

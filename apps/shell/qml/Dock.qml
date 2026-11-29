@@ -12,20 +12,20 @@ Item {
 
     property int appSize: Config.dockHeight - (Config.dockHeight / 5)
     property bool spotlightOpen: false
-    property bool blurEnabled: Config.dockBlur
     required property Item backgroundSource
 
     Rectangle {
         id: dock
         height: Config.dockHeight
         width: Config.dockWidth
-        radius: Config.cornerRadius
+        radius: Config.dockCorners
         color: "transparent"
 
         ShaderEffectSource {
             id: dockBgCrop
             sourceItem: root.backgroundSource
             sourceRect: Qt.rect(root.x, root.y, root.width, root.height)
+            visible: false
         }
 
         Item {
@@ -37,7 +37,7 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: dock.radius
-                color: "black"
+                color: Config.windowColor
             }
         }
 
@@ -57,22 +57,35 @@ Item {
         Rectangle {
             id: glassOverlay
             anchors.fill: parent
-            radius: Config.cornerRadius
+            radius: Config.dockCorners
 
             color: "#4514141e"
 
             border.width: 1
             border.color: "#38ffffff"
+
+            visible: Config.dockBlur
         }
 
         Rectangle {
             anchors.fill: parent
-            radius: Config.cornerRadius
+            radius: Config.dockCorners
             color: "transparent"
+            visible: Config.dockBlur
             gradient: Gradient {
                 GradientStop {position: 0.0; color: "#22ffffff"}
                 GradientStop {position: 0.35; color: "#00ffffff"}
             }
+        }
+
+        Rectangle {
+            id: blurCover
+            anchors.fill: parent
+            radius: Config.dockCorners
+            visible: !Config.dockBlur
+            color: Config.secondaryWindowColor
+            border.width: 1
+            border.color: Qt.lighter(Config.secondaryWindowColor, 1.1)
         }
 
         Button {
@@ -88,17 +101,16 @@ Item {
                 color: parent.hovered
                     ? "#26ffffff"
                     : "transparent"
-                radius: Config.cornerRadius
+                radius: Config.dockCorners
             }
 
             contentItem: Image {
                 id: spotlightIcon
 
                 source: {root.spotlightOpen === false 
-                    ? "qrc:/qt/qml/org/charon/shell/assets/icons/defaultIcon.png"
-                    : "qrc:/qt/qml/org/charon/shell/assets/icons/surprisedIcon.png"
+                    ? "qrc:/qt/qml/org/charon/shell/assets/icons/normal-guinea.png"
+                    : "qrc:/qt/qml/org/charon/shell/assets/icons/shocked-guinea.png"
                 }
-                //source: "qrc:/qt/qml/org/charon/shell/assets/icons/defaultIcon.png"
                 mipmap: true
                 smooth: true
 
@@ -112,5 +124,4 @@ Item {
             }
         }
     }
-
 }
