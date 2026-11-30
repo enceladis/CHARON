@@ -71,7 +71,7 @@ ApplicationWindow {
         anchors {
             top: parent.top
             topMargin: Config.islandMargin
-            anchors.horizontalCenter: parent.horizontalCenter
+            horizontalCenter: parent.horizontalCenter
         }
     }
 
