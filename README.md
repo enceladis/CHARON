@@ -10,7 +10,7 @@
 
 ## About
 
-CHARON is an open-source somewhat opinionated desktop environment project written in Rust and QML. The goal for this is to make a Desktop Environment I want to use, straight out of the box, with addition customization for those who want it.
+CHARON is an open-source somewhat opinionated desktop environment project written in Rust and QML. The goal for this is to make a Desktop Environment I want to use, straight out of the box, with additional customization for those who want it.
 
 ## Development
 
