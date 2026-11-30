@@ -21,3 +21,10 @@
 
 ### What I worked on
 - Decided to make a dev log. Hopfeully this pays off.
+
+## November 30th
+
+### What I worked on
+- Removed dock shape setting.
+- Decided to remove pre-set shapes, expand the settings to allow full customization instead of using presets.
+

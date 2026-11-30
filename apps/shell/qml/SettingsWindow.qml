@@ -8,7 +8,7 @@ ApplicationWindow {
     signal closeSettings
 
     width: 1000
-    height: 600
+    height: 700
     visible: true
     title: "charon settings"
 

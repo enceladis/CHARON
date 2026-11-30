@@ -50,7 +50,10 @@ Item {
                     font.pixelSize: 12
                 }
 
-                onClicked: Config.restoreDock()
+                onClicked: {
+                    Config.restoreDock();
+                    Config.revertChanges();
+                }
             }
         }
 
@@ -62,6 +65,8 @@ Item {
             Layout.fillHeight: true
             Layout.topMargin: 10
             Layout.bottomMargin: 10
+            Layout.leftMargin: 10
+            Layout.rightMargin: 10
 
             ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
@@ -115,7 +120,7 @@ Item {
                         id: dockWidthSlider
 
                         from: 200
-                        to: 400
+                        to: 1920
                         value: Config.dockWidth
 
                         width: 150
@@ -130,7 +135,7 @@ Item {
                     }
 
                     Text {
-                        text: Math.round(1 + ((dockWidthSlider.value - 200) / 200) * 99) + "%"
+                        text: Math.round(1 + ((dockWidthSlider.value - 200) / (1920 - 200)) * 99) + "%"
 
                         anchors.top: parent.top
                         anchors.topMargin: 20
@@ -289,7 +294,7 @@ Item {
                         id: dockMarginSlider
 
                         from: 0
-                        to: 30
+                        to: 50
                         value: Config.dockMargin
 
                         width: 150
@@ -304,7 +309,7 @@ Item {
                     }
 
                     Text {
-                        text: Math.round(dockMarginSlider.value * 3.3333333333333) + "%"
+                        text: Math.round(dockMarginSlider.value * 2) + "%"
 
                         anchors.top: parent.top
                         anchors.topMargin: 20
@@ -377,6 +382,64 @@ Item {
 
                         onCheckedChanged: {
                             Config.dockBlur = checked;
+                        }
+                    }
+
+                    Text {
+                        text: "ON"
+                        color: Config.highlightColor
+                        anchors.right: parent.right
+                        anchors.rightMargin: 100
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+
+                Rectangle {
+                    id: toggleDockCard
+                    color: Config.secondaryWindowColor
+                    Layout.fillWidth: true
+                    height: 100
+                    radius: 15
+
+                    Text {
+                        text: "Toggle Dock"
+                        color: Config.accentColor
+                        anchors.top: parent.top
+                        anchors.topMargin: 15
+                        anchors.left: parent.left
+                        anchors.leftMargin: 15
+                        font.pixelSize: 15
+                    }
+
+                    Text {
+                        text: "Enables or disables the dock compeletly."
+                        color: Config.textColor
+                        anchors.top: parent.top
+                        anchors.topMargin: 50
+                        anchors.left: parent.left
+                        anchors.leftMargin: 15
+                        font.pixelSize: 12
+                    }
+
+                    Text {
+                        text: "OFF"
+                        color: Config.highlightColor
+                        anchors.right: parent.right
+                        anchors.rightMargin: 200
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+
+                    CharonSwitch {
+                        id: dockEnabledToggle
+
+                        anchors.right: parent.right
+                        anchors.rightMargin: 125
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        checked: Config.dockEnabled
+
+                        onCheckedChanged: {
+                            Config.dockEnabled = checked;
                         }
                     }
 

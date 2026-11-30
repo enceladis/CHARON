@@ -4,96 +4,131 @@ import QtQuick.Layouts
 
 Item {
     id: root
-    Layout.fillWidth: true
     Layout.fillHeight: true
+    Layout.fillWidth: true
 
-    Rectangle {
+    ColumnLayout {
         anchors.fill: parent
-        color: "transparent"
+        spacing: 0
 
+        //header
+        Rectangle {
+            id: header
+            Layout.fillWidth: true
+            Layout.preferredHeight: 50
+            color: Config.secondaryWindowColor
+
+            Text {
+                text: "♡ General Settings ♡"
+                color: Qt.lighter(Config.accentColor, 1.1)
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.leftMargin: 15
+                font.pixelSize: 18
+                font.bold: true
+            }
+
+            Button {
+                id: revertAllDockChanges
+                anchors.right: parent.right
+                anchors.rightMargin: 30
+                anchors.verticalCenter: parent.verticalCenter
+                height: 25
+                width: 175
+
+                background: Rectangle {
+                    anchors.fill: parent
+                    color: parent.down ? Qt.darker(header.color, 1.2) : parent.hovered ? Qt.lighter(header.color, 1.2) : header.color
+                    radius: parent.height / 2
+                }
+
+                contentItem: Text {
+                    text: "Restore To Defaults ↺"
+                    color: Config.textColor
+                    anchors.centerIn: parent
+                    font.pixelSize: 12
+                }
+
+                onClicked: {
+                    Config.restoreGeneral();
+                    Config.revertChanges();
+                }
+            }
+        }
+
+        //scroll
         ScrollView {
-            id: generalPage
-            anchors.fill: parent
-            anchors.margins: 10
+            id: dockPage
+
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.topMargin: 10
+            Layout.bottomMargin: 10
+            Layout.leftMargin: 10
+            Layout.rightMargin: 10
 
             ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
             ColumnLayout {
-                width: generalPage.width
+                width: dockPage.width
                 spacing: 10
+            }
+        }
 
-                Rectangle {
-                    id: animationsTitleCard
-                    height: 30
-                    Layout.fillWidth: true
-                    radius: Config.cornerRadius
-                    color: Config.secondaryWindowColor
+        Rectangle {
+            id: footer
+            Layout.fillWidth: true
+            Layout.preferredHeight: 50
+            color: Config.secondaryWindowColor
 
-                    Text {
-                        text: "♡ Animations ♡"
-                        anchors.centerIn: parent
-                        color: Config.highlightColor
-                        font.pixelSize: 18
-                    }
+            Button {
+                id: revertLiveDockChanges
+                anchors.right: parent.right
+                anchors.rightMargin: 130
+                anchors.verticalCenter: parent.verticalCenter
+                height: 30
+                width: 80
+
+                background: Rectangle {
+                    anchors.fill: parent
+                    border.width: 2
+                    radius: Config.cornerRadius / 4
+                    border.color: Config.textColor
+                    color: parent.down ? Qt.darker(footer.color, 1.2) : parent.hovered ? Qt.lighter(footer.color, 1.2) : footer.color
                 }
 
-                Rectangle {
-                    id: toggleAnimationsCard
-                    color: Config.secondaryWindowColor
-                    Layout.fillWidth: true
-                    height: 100
-                    radius: 15
-
-                    Text {
-                        text: "Enable Animations"
-                        color: Config.accentColor
-                        anchors.top: parent.top
-                        anchors.topMargin: 15
-                        anchors.left: parent.left
-                        anchors.leftMargin: 15
-                        font.pixelSize: 15
-                    }
-
-                    Text {
-                        text: "Turns animations on or off."
-                        color: Config.textColor
-                        anchors.top: parent.top
-                        anchors.topMargin: 50
-                        anchors.left: parent.left
-                        anchors.leftMargin: 15
-                        font.pixelSize: 12
-                    }
-
-                    Text {
-                        text: "OFF"
-                        color: Config.highlightColor
-                        anchors.right: parent.right
-                        anchors.rightMargin: 200
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-
-                    CharonSwitch {
-                        id: animationToggle
-
-                        anchors.right: parent.right
-                        anchors.rightMargin: 125
-                        anchors.verticalCenter: parent.verticalCenter
-
-                        checked: Config.animationsEnabled
-
-                        onCheckedChanged: {
-                            Config.animationsEnabled = checked;
-                        }
-                    }
-
-                    Text {
-                        text: "ON"
-                        color: Config.highlightColor
-                        anchors.right: parent.right
-                        anchors.rightMargin: 100
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
+                contentItem: Text {
+                    text: "Reset ↺"
+                    color: Config.textColor
+                    anchors.centerIn: parent
+                    font.pixelSize: 12
                 }
+
+                onClicked: Config.revertChanges()
+            }
+
+            Button {
+                id: applyDockChanges
+                anchors.right: parent.right
+                anchors.rightMargin: 30
+                anchors.verticalCenter: parent.verticalCenter
+                height: 30
+                width: 80
+
+                background: Rectangle {
+                    anchors.fill: parent
+                    radius: Config.cornerRadius / 4
+                    color: parent.down ? Qt.darker(Config.highlightColor, 1.2) : parent.hovered ? Qt.lighter(Config.highlightColor, 1.2) : Config.highlightColor
+                }
+
+                contentItem: Text {
+                    text: "Apply"
+                    color: footer.color
+                    anchors.centerIn: parent
+                    font.pixelSize: 12
+                }
+
+                onClicked: Config.applyGeneral()
             }
         }
     }

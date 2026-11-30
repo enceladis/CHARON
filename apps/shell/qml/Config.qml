@@ -36,6 +36,7 @@ QtObject {
     property bool defaultDockBlur: true
     property bool defaultSettingsBlur: false
     property int defaultDockCorners: 20
+    property bool defaultDockEnabled: true
 
     //corners n stuff
     property int defaultCornerRadius: 20
@@ -71,6 +72,7 @@ QtObject {
     property bool dockBlur: stored.dockBlur
     property bool settingsBlur: stored.settingsBlur
     property int dockCorners: stored.dockCorners
+    property bool dockEnabled: true
 
     //corners n stuff
     property int cornerRadius: stored.cornerRadius
@@ -110,6 +112,7 @@ QtObject {
         property bool dockBlur: true
         property bool settingsBlur: false
         property int dockCorners: 20
+        property bool dockEnabled: true
 
         //corners n stuff
         property int cornerRadius: 20
@@ -160,6 +163,7 @@ QtObject {
         dockCorners = stored.dockCorners;
         settingsBlur = stored.settingsBlur;
         dockMargin = stored.dockMargin;
+        dockEnabled = stored.dockEnabled;
     }
 
     function restoreDock() {
@@ -168,6 +172,7 @@ QtObject {
         stored.dockWidth = defaultDockWidth;
         stored.dockHeight = defaultDockHeight;
         stored.dockBlur = defaultDockBlur;
+        stored.dockEnabled = defaultDockEnabled;
     }
 
     function applyDock() {
@@ -176,5 +181,24 @@ QtObject {
         stored.dockWidth = dockWidth;
         stored.dockHeight = dockHeight;
         stored.dockBlur = dockBlur;
+        stored.dockEnabled = dockEnabled;
+    }
+
+    function restoreGeneral() {
+    }
+
+    function restoreAppearance() {
+    }
+
+    function restoreIsland() {
+    }
+
+    function applyGeneral() {
+    }
+
+    function applyAppearance() {
+    }
+
+    function applyIsland() {
     }
 }
