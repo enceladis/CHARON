@@ -57,32 +57,39 @@ ApplicationWindow {
         }
     }
 
-    Island {
-        id: island
-        anchors.top: parent.top
-        anchors.topMargin: Config.islandMargin
-        anchors.horizontalCenter: parent.horizontalCenter
-        backgroundSource: wallpaper
+    Loader {
+        id: islandLoader
+
+        active: true
+        sourceComponent: Component {
+            Island {
+                backgroundSource: wallpaper
+                backgroundOrigin: Qt.point(dockLoader.x, dockLoader.y)
+            }
+        }
+
+        anchors {
+            top: parent.top
+            topMargin: Config.islandMargin
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
     }
 
     Loader {
         id: dockLoader
 
         active: Config.dockEnabled
-        source: Dock.qml
+        sourceComponent: Component {
+            Dock {
+                backgroundSource: wallpaper
+                backgroundOrigin: Qt.point(dockLoader.x, dockLoader.y)
+            }
+        }
 
         anchors {
             bottom: parent.bottom
             bottomMargin: Config.dockMargin
             horizontalCenter: parent.horizontalCenter
-        }
-
-        Component.onCompleted: {
-            if (active) {
-                setSource("Dock.qml", {
-                    "backgroundSource": wallpaper
-                });
-            }
         }
     }
 

@@ -13,6 +13,7 @@ Item {
     property int appSize: Config.dockHeight - (Config.dockHeight / 5)
     property bool spotlightOpen: false
     required property Item backgroundSource
+    required property point backgroundOrigin
 
     Rectangle {
         id: dock
@@ -25,8 +26,7 @@ Item {
         ShaderEffectSource {
             id: dockBgCrop
             sourceItem: root.backgroundSource
-            sourceRect: Qt.rect(root.x, root.y, root.width, root.height)
-            visible: false
+            sourceRect: Qt.rect(root.backgroundOrigin.x, root.backgroundOrigin.y, root.width, root.height)
         }
 
         Item {
@@ -38,7 +38,7 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: dock.radius
-                color: Config.windowColor
+                color: "black"
             }
         }
 
@@ -47,7 +47,7 @@ Item {
             source: dockBgCrop
             autoPaddingEnabled: false
             blurEnabled: Config.dockBlur
-            blur: 1.0
+            blur: 0.55
             blurMax: 64
             maskEnabled: true
             maskSource: dockMask
@@ -60,7 +60,7 @@ Item {
             anchors.fill: parent
             radius: dock.radius
 
-            color: "#4514141e"
+            color: "#18ffffff"
 
             border.width: 1
             border.color: "#38ffffff"
