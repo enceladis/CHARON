@@ -19,6 +19,7 @@ Item {
         height: Config.dockHeight
         width: Config.dockWidth
         radius: Config.dockCorners
+
         color: "transparent"
 
         ShaderEffectSource {
@@ -57,7 +58,7 @@ Item {
         Rectangle {
             id: glassOverlay
             anchors.fill: parent
-            radius: Config.dockCorners
+            radius: dock.radius
 
             color: "#4514141e"
 
@@ -69,19 +70,25 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: Config.dockCorners
+            radius: dock.radius
             color: "transparent"
             visible: Config.dockBlur
             gradient: Gradient {
-                GradientStop {position: 0.0; color: "#22ffffff"}
-                GradientStop {position: 0.35; color: "#00ffffff"}
+                GradientStop {
+                    position: 0.0
+                    color: "#22ffffff"
+                }
+                GradientStop {
+                    position: 0.35
+                    color: "#00ffffff"
+                }
             }
         }
 
         Rectangle {
             id: blurCover
             anchors.fill: parent
-            radius: Config.dockCorners
+            radius: dock.radius
             visible: !Config.dockBlur
             color: Config.secondaryWindowColor
             border.width: 1
@@ -96,20 +103,17 @@ Item {
             height: Config.dockHeight
             width: Config.dockHeight
 
-            background: Rectangle{
+            background: Rectangle {
                 anchors.fill: parent
-                color: parent.hovered
-                    ? "#26ffffff"
-                    : "transparent"
+                color: parent.hovered ? "#26ffffff" : "transparent"
                 radius: Config.dockCorners
             }
 
             contentItem: Image {
                 id: spotlightIcon
 
-                source: {root.spotlightOpen === false 
-                    ? "qrc:/qt/qml/org/charon/shell/assets/icons/normal-guinea.png"
-                    : "qrc:/qt/qml/org/charon/shell/assets/icons/shocked-guinea.png"
+                source: {
+                    root.spotlightOpen === false ? "qrc:/qt/qml/org/charon/shell/assets/icons/normal-guinea.png" : "qrc:/qt/qml/org/charon/shell/assets/icons/shocked-guinea.png";
                 }
                 mipmap: true
                 smooth: true
@@ -120,7 +124,7 @@ Item {
             }
 
             onClicked: {
-                root.spotlightOpen = !root.spotlightOpen
+                root.spotlightOpen = !root.spotlightOpen;
             }
         }
     }

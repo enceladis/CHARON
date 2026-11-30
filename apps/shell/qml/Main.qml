@@ -7,8 +7,8 @@ ApplicationWindow {
     id: root
 
     visible: true
-    width: 1000
-    height: 700
+    width: 1920
+    height: 1080
 
     Wallpaper {
         id: wallpaper
@@ -65,12 +65,25 @@ ApplicationWindow {
         backgroundSource: wallpaper
     }
 
-    Dock {
-        id: dock
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: Config.dockMargin
-        anchors.horizontalCenter: parent.horizontalCenter
-        backgroundSource: wallpaper
+    Loader {
+        id: dockLoader
+
+        active: Config.dockEnabled
+        source: Dock.qml
+
+        anchors {
+            bottom: parent.bottom
+            bottomMargin: Config.dockMargin
+            horizontalCenter: parent.horizontalCenter
+        }
+
+        Component.onCompleted: {
+            if (active) {
+                setSource("Dock.qml", {
+                    "backgroundSource": wallpaper
+                });
+            }
+        }
     }
 
     Button {
