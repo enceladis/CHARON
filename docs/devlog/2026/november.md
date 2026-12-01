@@ -27,4 +27,14 @@
 ### What I worked on
 - Removed dock shape setting.
 - Decided to remove pre-set shapes, expand the settings to allow full customization instead of using presets.
+- Added theme wheel, and 3 preset color themes.
+- Changed dock and island to loaders to allow for disabling without leaving them running in RAM.
+
+
+### What I learned
+- Learned a bit about loaders, when passing a item for use with blur, its preferable to pass a second item containing its position to allow for accurate blur rendering.
+
+### Next Steps
+- I want to make custom color settings and the ability to save it and upload as a theme. Would be nice to have both a color wheel and the ability to use Hex codes.
+- Last log for november!! December should be real productive!!
 
