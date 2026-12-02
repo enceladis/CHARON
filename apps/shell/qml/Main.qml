@@ -60,11 +60,11 @@ ApplicationWindow {
     Loader {
         id: islandLoader
 
-        active: true
+        active: Config.islandEnabled
         sourceComponent: Component {
             Island {
                 backgroundSource: wallpaper
-                backgroundOrigin: Qt.point(dockLoader.x, dockLoader.y)
+                backgroundOrigin: Qt.point(islandLoader.x, islandLoader.y)
             }
         }
 

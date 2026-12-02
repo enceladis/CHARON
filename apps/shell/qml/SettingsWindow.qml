@@ -105,6 +105,11 @@ ApplicationWindow {
                                     page: "Appearance"
                                 },
                                 {
+                                    name: "Island",
+                                    icon: "▤",
+                                    page: "Island"
+                                },
+                                {
                                     name: "Dock",
                                     icon: "▣",
                                     page: "Dock"
@@ -167,6 +172,8 @@ ApplicationWindow {
                             return 4;
                         case "Dock":
                             return 5;
+                        case "Island":
+                            return 6;
                         default:
                             return 0;
                         }
@@ -177,6 +184,7 @@ ApplicationWindow {
                     NotificationsPage {}
                     AboutPage {}
                     DockPage {}
+                    IslandPage {}
                 }
             }
         }

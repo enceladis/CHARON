@@ -17,7 +17,7 @@ Item {
     Rectangle {
         id: island
         anchors.fill: parent
-        radius: Config.cornerRadius
+        radius: Config.islandCorners
         color: "transparent"
 
         ShaderEffectSource {
@@ -43,7 +43,7 @@ Item {
             anchors.fill: parent
             source: islandBgCrop
             autoPaddingEnabled: false
-            blurEnabled: Config.dockBlur
+            blurEnabled: Config.islandBlur
             blur: 1.0
             blurMax: 64
             maskEnabled: true
@@ -57,7 +57,7 @@ Item {
             anchors.fill: parent
             radius: island.radius
 
-            color: "#4514141e"
+            color: "#18ffffff"
 
             border.width: 1
             border.color: "#38ffffff"
@@ -79,11 +79,21 @@ Item {
             }
         }
 
+        Rectangle {
+            id: blurCover
+            anchors.fill: parent
+            radius: island.radius
+            visible: !Config.islandBlur
+            color: Config.secondaryWindowColor
+            border.width: 1
+            border.color: Qt.lighter(Config.secondaryWindowColor, 1.1)
+        }
+
         Text {
             id: clock
             anchors.centerIn: parent
             color: Config.highlightColor
-            font.pixelSize: 20
+            font.pixelSize: Config.islandHeight / 2
             font.bold: true
 
             function updateTime() {
