@@ -37,6 +37,9 @@ QtObject {
     property bool defaultSettingsBlur: false
     property int defaultDockCorners: 20
     property bool defaultDockEnabled: true
+    property bool defaultIslandEnabled: true
+    property int defaultIslandCorners: 20
+    property bool defaultIslandBlur: true
 
     //corners n stuff
     property int defaultCornerRadius: 20
@@ -72,7 +75,10 @@ QtObject {
     property bool dockBlur: stored.dockBlur
     property bool settingsBlur: stored.settingsBlur
     property int dockCorners: stored.dockCorners
-    property bool dockEnabled: true
+    property bool dockEnabled: stored.dockEnabled
+    property bool islandEnabled: stored.islandEnabled
+    property int islandCorners: stored.islandCorners
+    property bool islandBlur: stored.islandBlur
 
     //corners n stuff
     property int cornerRadius: stored.cornerRadius
@@ -113,7 +119,9 @@ QtObject {
         property bool settingsBlur: false
         property int dockCorners: 20
         property bool dockEnabled: true
-
+        property int islandCorners: 20
+        property bool islandBlur: true
+        property bool islandEnabled: true
         //corners n stuff
         property int cornerRadius: 20
     }
@@ -131,6 +139,9 @@ QtObject {
         stored.dockHeight = defaultDockHeight;
         stored.dockWidth = defaultDockWidth;
         stored.dockBlur = defaultDockBlur;
+        stored.islandCorners = defaultIslandCorners;
+        stored.islandBlur = defaultIslandBlur;
+        stored.islandEnabled = defaultIslandEnabled;
     }
 
     function restoreColors() {
@@ -164,6 +175,12 @@ QtObject {
         settingsBlur = stored.settingsBlur;
         dockMargin = stored.dockMargin;
         dockEnabled = stored.dockEnabled;
+        islandHeight = stored.islandHeight;
+        islandWidth = stored.islandWidth;
+        islandMargin = stored.islandMargin;
+        islandCorners = stored.islandCorners;
+        islandBlur = stored.islandBlur;
+        islandEnabled = stored.islandEnabled;
     }
 
     function restoreDock() {
@@ -191,6 +208,12 @@ QtObject {
     }
 
     function restoreIsland() {
+        stored.islandMargin = defaultIslandMargin;
+        stored.islandCorners = defaultIslandCorners;
+        stored.islandWidth = defaultIslandWidth;
+        stored.islandHeight = defaultIslandHeight;
+        stored.islandBlur = defaultIslandBlur;
+        stored.islandEnabled = defaultIslandEnabled;
     }
 
     function applyGeneral() {
@@ -200,5 +223,11 @@ QtObject {
     }
 
     function applyIsland() {
+        stored.islandMargin = islandMargin;
+        stored.islandCorners = islandCorners;
+        stored.islandWidth = islandWidth;
+        stored.islandHeight = islandHeight;
+        stored.islandBlur = islandBlur;
+        stored.islandEnabled = islandEnabled;
     }
 }

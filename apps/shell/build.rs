@@ -19,6 +19,8 @@ fn main() {
             .qml_file("qml/DockPage.qml")
             .qml_file("qml/CharonSlider.qml")
             .qml_file("qml/SettingsButton.qml")
+            .qml_file("qml/ThemeWheel.qml")
+            .qml_file("qml/IslandPage.qml")
             .qml_file(QmlFile::from("qml/Config.qml").singleton(true)),
     )
     .qrc_resources(["../../assets/wallpapers/CHARON-default-wallpaper.png"])

@@ -22,6 +22,7 @@ ApplicationWindow {
 
         // Top bar
         Rectangle {
+            id: topBar
             Layout.fillWidth: true
             Layout.preferredHeight: 50
             color: Qt.lighter(Config.secondaryWindowColor, 1.2)
@@ -39,13 +40,23 @@ ApplicationWindow {
             Button {
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.right: parent.right
-                anchors.rightMargin: 10
+                anchors.rightMargin: 20
 
                 background: Rectangle {
                     width: 20
                     height: 20
-                    radius: 10
-                    color: Config.highlightColor
+                    radius: 5
+                    color: parent.down ? Config.secondaryWindowColor : parent.hovered ? Qt.lighter(Config.secondaryWindowColor, 1.4) : Qt.lighter(Config.secondaryWindowColor, 1.2)
+                }
+
+                contentItem: Text {
+                    text: "×"
+                    font.pixelSize: 12
+                    color: Config.accentColor
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.leftMargin: 7
+                    anchors.topMargin: 2
                 }
 
                 onClicked: {
@@ -92,6 +103,11 @@ ApplicationWindow {
                                     name: "Appearance",
                                     icon: "♡",
                                     page: "Appearance"
+                                },
+                                {
+                                    name: "Island",
+                                    icon: "▤",
+                                    page: "Island"
                                 },
                                 {
                                     name: "Dock",
@@ -156,6 +172,8 @@ ApplicationWindow {
                             return 4;
                         case "Dock":
                             return 5;
+                        case "Island":
+                            return 6;
                         default:
                             return 0;
                         }
@@ -166,6 +184,7 @@ ApplicationWindow {
                     NotificationsPage {}
                     AboutPage {}
                     DockPage {}
+                    IslandPage {}
                 }
             }
         }
